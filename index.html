@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>注音交換禮物 🎁｜預算限額 NT$1,000</title>
+  <!-- Inline SVG Favicon 避免 favicon.ico 404 -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- canvas-confetti 撒花特效 -->
@@ -13,6 +15,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      width: 100%;
+    }
+
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: #FFFBF5;
@@ -108,7 +120,7 @@
   </div>
 
   <!-- 主容器（手機優先置中排版） -->
-  <div class="max-w-lg mx-auto px-4 pt-5">
+  <div class="w-full max-w-lg mx-auto px-4 pt-5 overflow-x-hidden">
 
     <!-- Firebase 連線 / 權限排錯提示條 -->
     <div id="db-error-banner" class="hidden mb-4 bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-sm text-red-900 shadow-sm">
@@ -145,15 +157,15 @@
     </header>
 
     <!-- 三大主要分頁導覽列 -->
-    <nav class="grid grid-cols-3 gap-1.5 bg-orange-100/70 p-1.5 rounded-2xl mb-5">
-      <button data-tab="register" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs">
-        <span>📝</span> 報名填寫
+    <nav class="grid grid-cols-3 gap-1.5 bg-orange-100/70 p-1.5 rounded-2xl mb-5 w-full">
+      <button data-tab="register" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs">
+        <span>📝</span> <span class="truncate">報名填寫</span>
       </button>
-      <button data-tab="result" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
-        <span>🎁</span> 查看結果
+      <button data-tab="result" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
+        <span>🎁</span> <span class="truncate">查看結果</span>
       </button>
-      <button data-tab="host" class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
-        <span>👑</span> 主持人
+      <button data-tab="host" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
+        <span>👑</span> <span class="truncate">主持人</span>
       </button>
     </nav>
 
@@ -596,116 +608,192 @@
     let isHostAuthenticated = false;
 
     // -------------------------------------------------------------------------
-    // Firebase 初始化與即時監聽（支援預覽環境與獨立部署雙模式）
+    // 工具函式：錯誤提示條、Toast、自訂確認 Modal、XSS 跳脫、SHA-256、撒花特效
     // -------------------------------------------------------------------------
-    async function initFirebase() {
-      try {
-        const isPreviewEnv = typeof __firebase_config !== "undefined" && __firebase_config;
-        const activeConfig = isPreviewEnv ? JSON.parse(__firebase_config) : MY_FIREBASE_CONFIG;
-        const app = initializeApp(activeConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        // 嘗試登入；若獨立專案尚未啟用匿名登入但處於測試模式，不中斷流程
-        try {
-          if (isPreviewEnv && typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-        } catch (authErr) {
-          console.warn("匿名登入略過（將直接嘗試存取 Firestore）：", authErr.code || authErr.message);
-        }
-
-        if (isPreviewEnv) {
-          const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
-          eventDocRef = doc(db, "artifacts", appId, "public", "data", "bopomofo_gift_config", "event_state");
-          participantsColRef = collection(db, "artifacts", appId, "public", "data", "bopomofo_gift_exchange");
-        } else {
-          eventDocRef = doc(db, "bopomofo_gift_config", "event_state");
-          participantsColRef = collection(db, "bopomofo_gift_exchange");
-        }
-
-        startRealtimeListeners();
-      } catch (err) {
-        console.error("Firebase 初始化失敗:", err);
-        showDbErrorBanner(
-          "Firebase 初始化失敗",
-          "請確認網路連線正常，且 Firebase 設定碼正確無誤。"
-        );
-        document.getElementById("event-status-badge").textContent = "❌ 連線失敗";
-      }
+    function showDbErrorBanner(title, desc = "") {
+      const banner = document.getElementById("db-error-banner");
+      const titleEl = document.getElementById("db-error-title");
+      const descEl = document.getElementById("db-error-desc");
+      if (!banner) return;
+      if (titleEl) titleEl.textContent = title || "資料庫連線異常";
+      if (descEl) descEl.textContent = desc || "";
+      banner.classList.remove("hidden");
     }
 
-    function handleFirestoreError(err) {
-      console.error("Firestore 錯誤:", err);
-      const code = err?.code || "";
-      if (code === "permission-denied") {
-        showDbErrorBanner(
-          "Firestore 權限不足 (permission-denied)",
-          "請至 Firebase Console → Firestore Database → 規則，確認已開啟測試模式或允許讀寫權限。"
-        );
-      } else if (code === "not-found" || code === "failed-precondition") {
-        showDbErrorBanner(
-          "找不到 Firestore 資料庫",
-          "請確認已在 Firebase Console 的「Firestore Database」中點擊「建立資料庫」。"
-        );
+    function hideDbErrorBanner() {
+      const banner = document.getElementById("db-error-banner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const colorMap = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-red-600 text-white",
+        info: "bg-stone-800 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `${colorMap[type] || colorMap.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold text-center animate-pop-in pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function showConfirmModal(title, message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("custom-modal");
+        const titleEl = document.getElementById("modal-title");
+        const msgEl = document.getElementById("modal-message");
+        const cancelBtn = document.getElementById("modal-cancel-btn");
+        const confirmBtn = document.getElementById("modal-confirm-btn");
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        const cleanup = (result) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          cancelBtn.removeEventListener("click", onCancel);
+          confirmBtn.removeEventListener("click", onConfirm);
+          resolve(result);
+        };
+        const onCancel = () => cleanup(false);
+        const onConfirm = () => cleanup(true);
+
+        cancelBtn.addEventListener("click", onCancel);
+        confirmBtn.addEventListener("click", onConfirm);
+      });
+    }
+
+    function setButtonLoading(btn, isLoading, loadingText = "處理中...") {
+      if (!btn) return;
+      if (isLoading) {
+        btn.dataset.originalText = btn.textContent;
+        btn.textContent = loadingText;
+        btn.classList.add("btn-loading");
+        btn.disabled = true;
       } else {
-        showDbErrorBanner(
-          "無法連線至雲端資料庫",
-          `錯誤訊息：${err?.message || "請檢查網路或 Firebase 專案狀態"}`
-        );
+        if (btn.dataset.originalText) {
+          btn.textContent = btn.dataset.originalText;
+        }
+        btn.classList.remove("btn-loading");
+        btn.disabled = false;
       }
-      document.getElementById("event-status-badge").textContent = "⚠️ 連線異常";
     }
 
-    function startRealtimeListeners() {
-      onSnapshot(
-        eventDocRef,
-        (snap) => {
-          hideDbErrorBanner();
-          if (snap.exists()) {
-            eventData = snap.data();
-          } else {
-            eventData = { status: "open", hostPinHash: null, budget: 1000 };
-          }
-          renderAllUI();
-        },
-        handleFirestoreError
-      );
+    function triggerConfetti() {
+      if (typeof confetti !== "function") return;
+      confetti({
+        particleCount: 90,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ["#E85D4A", "#F59E0B", "#10B981", "#FBBF24", "#FB7185"]
+      });
+    }
 
-      onSnapshot(
-        participantsColRef,
-        (snap) => {
-          hideDbErrorBanner();
-          const list = [];
-          snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-          // 在前端記憶體依建立時間排序（避免額外索引需求）
-          list.sort((a, b) => {
-            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.createdAtMs || 0);
-            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.createdAtMs || 0);
-            return ta - tb;
-          });
-          participants = list;
-          renderAllUI();
-        },
-        handleFirestoreError
-      );
+    // 純 JS SHA-256 降級實作（相容非 HTTPS 或舊瀏覽器環境）
+    function sha256Fallback(ascii) {
+      const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+      const maxWord = Math.pow(2, 32);
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      let hash = [];
+      let k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while ((ascii.length % 64) - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      let result = "";
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function hashPin(pin) {
+      const salted = `bpmf-gift-2026::${pin}`;
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(salted);
+          const digest = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+      } catch (_) {}
+      return sha256Fallback(salted);
     }
 
     // -------------------------------------------------------------------------
-    // UI 渲染
-    // -------------------------------------------------------------------------
-    function renderAllUI() {
-      const isAssigned = eventData.status === "assigned";
-
+    // Firebase 初始化與即時監聽（支援預覽環境與獨立部署雙模式）
+// ... existing code ... -->
       // 頂部狀態標籤
       const badge = document.getElementById("event-status-badge");
       if (isAssigned) {
-        badge.textContent = "🎉 已完成分配・快來開獎！";
+        badge.textContent = "🎉 已開獎";
         badge.className = "inline-flex items-center gap-1.5 bg-amber-300 text-stone-900 px-3 py-1 rounded-full text-xs font-extrabold shadow-xs";
       } else {
-        badge.textContent = "📝 報名填寫中";
+        badge.textContent = "🟢 已連線・報名中";
         badge.className = "inline-flex items-center gap-1.5 bg-white text-[#D94230] px-3 py-1 rounded-full text-xs font-extrabold shadow-xs";
       }
 
@@ -963,8 +1051,8 @@
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
-          ? "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs"
-          : "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900";
+          ? "tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs"
+          : "tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900";
       });
     }
 
