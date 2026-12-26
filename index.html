@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>注音交換禮物 🎁｜預算限額 NT$1,000</title>
-  <!-- Inline SVG Favicon 避免 favicon.ico 404 -->
+  <!-- Inline SVG 禮物圖示 Favicon，避免 favicon.ico 404 -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +21,7 @@
 
     html, body {
       overflow-x: hidden;
-      max-width: 100%;
+      max-width: 100vw;
       width: 100%;
     }
 
@@ -61,14 +61,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 5.25rem;
-      height: 5.25rem;
+      min-width: 5.5rem;
+      height: 5.5rem;
       padding: 0 1rem;
       border: 3.5px solid #E85D4A;
       background: linear-gradient(135deg, #FFF5F2 0%, #FFE4DC 100%);
       color: #D94230;
       font-weight: 900;
-      font-size: 2.75rem;
+      font-size: 2.85rem;
       line-height: 1;
       border-radius: 1.25rem;
       box-shadow: 4px 4px 0px rgba(232, 93, 74, 0.28);
@@ -88,11 +88,11 @@
 
     /* 卡片與彈窗微動畫 */
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      0% { opacity: 0; transform: scale(0.93) translateY(12px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-pop-in {
-      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* 按鈕 Loading 狀態 */
@@ -109,41 +109,41 @@
 
   <!-- 自訂確認 Modal（取代瀏覽器原生 confirm） -->
   <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-orange-100 animate-pop-in">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-orange-100 animate-pop-in min-w-0">
       <h3 id="modal-title" class="text-lg font-extrabold text-stone-800 mb-2">確認操作</h3>
       <p id="modal-message" class="text-sm text-stone-600 leading-relaxed mb-6"></p>
       <div class="flex gap-3 justify-end">
-        <button id="modal-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold text-stone-600 bg-stone-100 hover:bg-stone-200 transition">取消</button>
-        <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#E85D4A] hover:bg-[#d14937] shadow-md transition">確定執行</button>
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold text-stone-600 bg-stone-100 hover:bg-stone-200 transition">取消</button>
+        <button id="modal-confirm-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#E85D4A] hover:bg-[#d14937] shadow-md transition">確定執行</button>
       </div>
     </div>
   </div>
 
   <!-- 主容器（手機優先置中排版） -->
-  <div class="w-full max-w-lg mx-auto px-4 pt-5 overflow-x-hidden">
+  <div class="w-full max-w-lg mx-auto px-3.5 sm:px-4 pt-5 min-w-0">
 
     <!-- Firebase 連線 / 權限排錯提示條 -->
-    <div id="db-error-banner" class="hidden mb-4 bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-sm text-red-900 shadow-sm">
+    <div id="db-error-banner" class="hidden mb-4 bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-sm text-red-900 shadow-sm min-w-0">
       <div class="font-extrabold text-base mb-1 flex items-center gap-1.5">
         <span>⚠️</span> <span id="db-error-title">資料庫連線異常</span>
       </div>
-      <p id="db-error-desc" class="leading-relaxed text-red-800 text-xs"></p>
+      <p id="db-error-desc" class="leading-relaxed text-red-800 text-xs break-words"></p>
     </div>
 
     <!-- 頂部派對標題卡片 -->
-    <header class="bg-gradient-to-br from-[#E85D4A] via-[#EE7252] to-[#F59E0B] rounded-3xl p-5 text-white shadow-lg shadow-orange-200/70 mb-5 relative overflow-hidden">
+    <header class="bg-gradient-to-br from-[#E85D4A] via-[#EE7252] to-[#F59E0B] rounded-3xl p-5 text-white shadow-lg shadow-orange-200/70 mb-5 relative overflow-hidden min-w-0">
       <div class="absolute -right-3 -top-4 text-7xl font-black text-white/10 select-none pointer-events-none">ㄅㄆㄇ</div>
-      <div class="relative z-10">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-bold tracking-wide">
+      <div class="relative z-10 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+            <span class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-full text-xs font-bold tracking-wide">
               💰 預算上限 NT$1,000
             </span>
-            <span class="inline-flex items-center gap-1 bg-stone-900/20 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-bold tracking-wide">
+            <span class="inline-flex items-center gap-1 bg-stone-900/20 backdrop-blur-xs px-2.5 py-1 rounded-full text-xs font-bold tracking-wide">
               🤫 匿名開獎・只看注音與禮物
             </span>
           </div>
-          <span id="event-status-badge" class="inline-flex items-center gap-1.5 bg-white text-[#D94230] px-3 py-1 rounded-full text-xs font-extrabold shadow-xs">
+          <span id="event-status-badge" class="inline-flex items-center gap-1.5 bg-white text-[#D94230] px-3 py-1 rounded-full text-xs font-extrabold shadow-xs shrink-0">
             ⏳ 連線中...
           </span>
         </div>
@@ -157,39 +157,39 @@
     </header>
 
     <!-- 三大主要分頁導覽列 -->
-    <nav class="grid grid-cols-3 gap-1.5 bg-orange-100/70 p-1.5 rounded-2xl mb-5 w-full">
-      <button data-tab="register" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs">
-        <span>📝</span> <span class="truncate">報名填寫</span>
+    <nav class="grid grid-cols-3 gap-1.5 bg-orange-100/70 p-1.5 rounded-2xl mb-5 w-full min-w-0">
+      <button type="button" data-tab="register" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs">
+        <span class="shrink-0">📝</span> <span class="truncate">報名填寫</span>
       </button>
-      <button data-tab="result" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
-        <span>🎁</span> <span class="truncate">查看結果</span>
+      <button type="button" data-tab="result" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
+        <span class="shrink-0">🎁</span> <span class="truncate">查看結果</span>
       </button>
-      <button data-tab="host" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
-        <span>👑</span> <span class="truncate">主持人</span>
+      <button type="button" data-tab="host" class="tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 text-stone-600 hover:text-stone-900">
+        <span class="shrink-0">👑</span> <span class="truncate">主持人</span>
       </button>
     </nav>
 
     <!-- ==========================================
-         分頁一：填寫報名 / 修改資料
+         分頁一：報名填寫 / 修改資料
     =========================================== -->
-    <section id="tab-register" class="tab-panel space-y-5">
+    <section id="tab-register" class="tab-panel space-y-5 min-w-0">
       <!-- 已分配鎖定提示 -->
-      <div id="register-locked-box" class="hidden bg-white rounded-3xl p-6 text-center shadow-sm border border-orange-100">
+      <div id="register-locked-box" class="hidden bg-white rounded-3xl p-6 text-center shadow-sm border border-orange-100 min-w-0">
         <div class="text-4xl mb-3">🎉</div>
         <h3 class="text-lg font-extrabold text-stone-800 mb-2">已完成禮物分配囉！</h3>
         <p class="text-sm text-stone-600 mb-5 leading-relaxed">
-          主持人已經鎖定名單並完成隨機配對，現在無法新增或修改禮物內容。快去看看你抽到誰的禮物吧！
+          主持人已經鎖定名單並完成隨機配對，現在無法新增或修改禮物內容。快去看看你抽到什麼神祕禮物吧！
         </p>
-        <button id="go-to-result-btn" class="w-full py-3.5 rounded-2xl bg-[#E85D4A] hover:bg-[#d14937] text-white font-bold shadow-md shadow-orange-200 transition">
+        <button type="button" id="go-to-result-btn" class="w-full py-3.5 rounded-2xl bg-[#E85D4A] hover:bg-[#d14937] text-white font-bold shadow-md shadow-orange-200 transition">
           🎁 前往查看抽獎結果
         </button>
       </div>
 
       <!-- 報名 / 修改表單 -->
-      <div id="register-form-box" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-orange-100">
-        <div class="flex items-center justify-between mb-4">
+      <div id="register-form-box" class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-orange-100 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 class="text-base font-extrabold text-stone-800">填寫我的交換禮物</h2>
-          <span class="text-xs font-bold text-[#D94230] bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200">
+          <span class="text-xs font-bold text-[#D94230] bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200 shrink-0">
             預算上限 NT$1,000
           </span>
         </div>
@@ -197,19 +197,19 @@
         <form id="participant-form" class="space-y-4">
           <!-- 1. 姓名 / 暱稱 -->
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">
+            <label for="input-name" class="block text-sm font-bold text-stone-700 mb-1.5">
               姓名 / 暱稱 <span class="text-[#E85D4A]">*</span>
             </label>
             <input type="text" id="input-name" maxlength="20" placeholder="例如：小美、阿豪"
               class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-[#E85D4A] focus:ring-2 focus:ring-orange-100 outline-none text-sm transition" />
             <p class="text-[11px] text-stone-400 mt-1">
-              💡 若想修改剛才填的禮物，直接輸入相同名字＋原本的 4 位數密碼即可覆蓋更新。
+              💡 開獎前若想修改內容，輸入相同名字＋原本的 4 位數密碼即可覆蓋更新。
             </p>
           </div>
 
           <!-- 2. 4 位數專屬密碼 -->
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">
+            <label for="input-pin" class="block text-sm font-bold text-stone-700 mb-1.5">
               設定 4 位數專屬密碼 <span class="text-[#E85D4A]">*</span>
             </label>
             <div class="relative">
@@ -225,25 +225,25 @@
             </p>
           </div>
 
-          <!-- 3. 選擇注音符號＋隨機靈感 -->
-          <div class="bg-orange-50/70 rounded-2xl p-4 border border-orange-100">
-            <div class="flex items-center justify-between mb-2">
+          <!-- 3. 選擇注音符號＋1,000 元禮物靈感 -->
+          <div class="bg-orange-50/70 rounded-2xl p-3.5 sm:p-4 border border-orange-100 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <label class="text-sm font-bold text-stone-700">
                 選擇禮物注音符號 <span class="text-[#E85D4A]">*</span>
               </label>
-              <button type="button" id="toggle-bpmf-panel" class="text-xs font-bold text-[#E85D4A] hover:underline">
-                展開 37 個注音 ▼
+              <button type="button" id="toggle-bpmf-panel" class="text-xs font-bold text-[#E85D4A] hover:underline shrink-0">
+                收合面板 ▲
               </button>
             </div>
 
-            <!-- 已選注音與靈感點子 -->
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <!-- 已選注音與靈感按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div id="selected-bpmf-preview" class="flex items-center gap-2 min-h-[2.75rem]">
                 <span class="text-xs text-stone-400">尚未選擇注音</span>
               </div>
               <button type="button" id="random-bpmf-btn"
-                class="py-2 px-3.5 rounded-xl bg-white border border-orange-200 hover:border-[#E85D4A] text-xs font-bold text-[#D94230] shadow-2xs transition flex items-center gap-1 shrink-0">
-                <span>🎲</span> 隨機抽一個注音靈感
+                class="py-2 px-3 rounded-xl bg-white border border-orange-200 hover:border-[#E85D4A] text-xs font-bold text-[#D94230] shadow-2xs transition flex items-center gap-1 shrink-0">
+                <span>🎲</span> 給我 1,000 元禮物靈感
               </button>
             </div>
 
@@ -253,23 +253,23 @@
               <span id="bpmf-idea-text"></span>
             </div>
 
-            <!-- 37 個注音符號方塊選單 -->
-            <div id="bpmf-keyboard-panel" class="hidden pt-3 border-t border-orange-200/60">
+            <!-- 37 個注音符號方塊選單（預設展開方便點擊） -->
+            <div id="bpmf-keyboard-panel" class="pt-3 border-t border-orange-200/60">
               <div id="bpmf-grid" class="grid grid-cols-7 gap-1.5"></div>
             </div>
           </div>
 
           <!-- 4. 自己準備的禮物內容 -->
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">
+            <label for="input-gift" class="block text-sm font-bold text-stone-700 mb-1.5">
               禮物名稱／內容 <span class="text-[#E85D4A]">*</span>
             </label>
             <textarea id="input-gift" rows="3" maxlength="200"
               placeholder="例如：藍牙小喇叭、毛絨絨抱枕、冬天必備保暖小物（預算上限 NT$1,000）"
               class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-[#E85D4A] focus:ring-2 focus:ring-orange-100 outline-none text-sm resize-none transition"></textarea>
-            <div class="flex justify-between text-[11px] text-stone-400 mt-1">
+            <div class="flex justify-between text-[11px] text-stone-400 mt-1 gap-2">
               <span>💡 這段文字會直接顯示給抽到的人看（不會顯示你的名字）</span>
-              <span id="gift-char-count">0 / 200</span>
+              <span id="gift-char-count" class="shrink-0">0 / 200</span>
             </div>
           </div>
 
@@ -282,10 +282,10 @@
       </div>
 
       <!-- 目前已完成報名名單（絕對不顯示注音與禮物內容） -->
-      <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100 min-w-0">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-extrabold text-stone-800 flex items-center gap-1.5">
-            <span>👥</span> 目前已完成報名名單
+            <span>👥</span> 已報名名單
           </h3>
           <span id="participant-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-[#D94230]">
             0 人
@@ -301,24 +301,24 @@
     </section>
 
     <!-- ==========================================
-         分頁二：查看抽獎結果（防偷看機制）
+         分頁二：查看抽獎結果（匿名開獎版）
     =========================================== -->
-    <section id="tab-result" class="tab-panel hidden space-y-4">
+    <section id="tab-result" class="tab-panel hidden space-y-4 min-w-0">
       <!-- 未分配前：可愛等待狀態 -->
-      <div id="result-not-assigned-box" class="bg-white rounded-3xl p-7 text-center shadow-sm border border-orange-100">
+      <div id="result-not-assigned-box" class="bg-white rounded-3xl p-7 text-center shadow-sm border border-orange-100 min-w-0">
         <div class="text-5xl mb-3">⏳</div>
         <h3 class="text-lg font-extrabold text-stone-800 mb-1.5">主持人還沒按下分配喔！</h3>
         <p class="text-sm text-stone-500 leading-relaxed mb-4">
           請稍等大家報名完成（目前已有 <strong id="waiting-count-num" class="text-[#E85D4A] text-base">0</strong> 位夥伴報名），<br />
           分配完成後就能輸入密碼揭曉你抽到的神祕注音禮物！
         </p>
-        <button id="go-to-register-btn" class="px-5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#D94230] text-xs font-bold transition">
+        <button type="button" id="go-to-register-btn" class="px-5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#D94230] text-xs font-bold transition">
           ← 還沒報名？點這裡去填寫
         </button>
       </div>
 
       <!-- 已分配後：登入驗證表單 -->
-      <div id="result-login-box" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-orange-100">
+      <div id="result-login-box" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-orange-100 min-w-0">
         <div class="text-center mb-5">
           <div class="text-3xl mb-1.5">🔐</div>
           <h3 class="text-lg font-extrabold text-stone-800">查詢我的交換禮物結果</h3>
@@ -327,72 +327,54 @@
 
         <form id="result-login-form" class="space-y-4">
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">選擇你的名字</label>
+            <label for="select-result-name" class="block text-sm font-bold text-stone-700 mb-1.5">選擇你的名字</label>
             <select id="select-result-name"
               class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-[#E85D4A] focus:ring-2 focus:ring-orange-100 outline-none text-sm bg-white transition">
               <option value="">-- 請選擇你的名字 --</option>
             </select>
           </div>
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">輸入你的 4 位數密碼</label>
+            <label for="input-result-pin" class="block text-sm font-bold text-stone-700 mb-1.5">輸入你的 4 位數密碼</label>
             <input type="password" id="input-result-pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="請輸入 4 位純數字"
               class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-[#E85D4A] focus:ring-2 focus:ring-orange-100 outline-none text-sm tracking-widest transition" />
           </div>
           <button type="submit" id="result-login-btn"
             class="w-full py-3.5 rounded-2xl bg-[#E85D4A] hover:bg-[#d14937] text-white font-bold shadow-md shadow-orange-200 transition">
-            🔓 驗證身分
+            🔓 解鎖查看結果
           </button>
         </form>
       </div>
 
-      <!-- 驗證通過後：待拆禮物互動區 & 揭曉雙卡片 -->
-      <div id="result-display-box" class="hidden space-y-4">
-        <!-- 互動按鈕：點擊拆開交換禮物！ -->
-        <div id="result-unopened-state" class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-3xl p-7 text-center border-2 border-dashed border-orange-300 shadow-sm animate-pop-in">
-          <div class="text-5xl mb-3 animate-bounce">🎁</div>
-          <h3 class="text-xl font-black text-stone-800 mb-1.5">
-            哈囉，<span id="unopened-user-name" class="text-[#E85D4A]"></span>！
-          </h3>
-          <p class="text-sm text-stone-600 mb-6">
-            你的交換禮物配對已經出爐囉！確認旁邊沒有偷窺狂，就按下按鈕開獎吧！
-          </p>
-          <button id="reveal-gift-btn"
-            class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#E85D4A] to-[#F59E0B] hover:opacity-95 text-white font-black text-lg shadow-lg shadow-orange-200 transition active:scale-95">
-            ✨ 點擊拆開交換禮物！ ✨
-          </button>
+      <!-- 驗證通過後：揭曉雙卡片 -->
+      <div id="result-display-box" class="hidden space-y-4 min-w-0 animate-pop-in">
+        <!-- 卡片 A：匿名開獎大卡片（主角，完全不顯示送禮者姓名） -->
+        <div class="bg-gradient-to-br from-[#FFF5F2] via-white to-amber-50/70 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-[#E85D4A] min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1 bg-[#E85D4A] text-white text-xs font-bold px-3 py-1 rounded-full">
+              🎁 你抽到的神祕禮物
+            </span>
+            <span class="text-xs font-bold text-orange-600">預算上限 NT$1,000</span>
+          </div>
+          <div id="card-drawn-content"></div>
         </div>
 
-        <!-- 揭曉後的兩張卡片（嚴格匿名：不顯示送禮人姓名） -->
-        <div id="result-revealed-state" class="hidden space-y-4 animate-pop-in">
-          <!-- 卡片 A：你抽到的神祕禮物（主視覺大卡片） -->
-          <div class="bg-gradient-to-br from-[#FFF5F2] via-white to-amber-50/60 rounded-3xl p-6 shadow-md border-2 border-[#E85D4A]">
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-flex items-center gap-1 bg-[#E85D4A] text-white text-xs font-bold px-3 py-1 rounded-full">
-                🎁 你抽到的神祕禮物
-              </span>
-              <span class="text-xs font-bold text-orange-600">預算上限 NT$1,000</span>
-            </div>
-            <div id="card-drawn-content"></div>
+        <!-- 卡片 B：我準備的禮物確認卡 -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-1 bg-stone-100 text-stone-700 text-xs font-bold px-3 py-1 rounded-full">
+              📦 我準備的禮物確認卡
+            </span>
+            <span class="text-xs font-bold text-amber-600">限額 NT$1,000</span>
           </div>
-
-          <!-- 卡片 B：我準備的禮物（輔助小卡片） -->
-          <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1 bg-stone-100 text-stone-700 text-xs font-bold px-3 py-1 rounded-full">
-                📦 我準備的禮物
-              </span>
-              <span class="text-xs font-bold text-amber-600">限額 NT$1,000</span>
-            </div>
-            <div id="card-my-content"></div>
-          </div>
-
-          <p class="text-center text-xs text-stone-500">
-            📸 建議截圖留存，離開前別忘了按下方按鈕隱藏結果喔！
-          </p>
+          <div id="card-my-content"></div>
         </div>
+
+        <p class="text-center text-xs text-stone-500">
+          📸 建議截圖留存，離開前別忘了按下方按鈕隱藏結果喔！
+        </p>
 
         <!-- 隱藏結果 / 登出按鈕 -->
-        <button id="logout-result-btn"
+        <button type="button" id="logout-result-btn"
           class="w-full py-3.5 rounded-2xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-1.5">
           <span>🔒</span> 隱藏結果（防偷看）
         </button>
@@ -402,9 +384,9 @@
     <!-- ==========================================
          分頁三：主持人後台（完全防劇透設計）
     =========================================== -->
-    <section id="tab-host" class="tab-panel hidden">
+    <section id="tab-host" class="tab-panel hidden min-w-0">
       <!-- 主持人密碼解鎖 -->
-      <div id="host-auth-box" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-orange-100">
+      <div id="host-auth-box" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-orange-100 min-w-0">
         <div class="text-center mb-5">
           <div class="text-3xl mb-1.5">👑</div>
           <h3 class="text-lg font-extrabold text-stone-800">主持人後台解鎖</h3>
@@ -418,7 +400,7 @@
 
         <form id="host-auth-form" class="space-y-4">
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">主持人密碼</label>
+            <label for="input-host-pin" class="block text-sm font-bold text-stone-700 mb-1.5">主持人密碼</label>
             <input type="password" id="input-host-pin" minlength="4" maxlength="20" placeholder="請輸入主持人密碼"
               class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-[#E85D4A] focus:ring-2 focus:ring-orange-100 outline-none text-sm transition" />
           </div>
@@ -430,58 +412,58 @@
       </div>
 
       <!-- 主持人管理儀表板 -->
-      <div id="host-dashboard-box" class="hidden space-y-4">
+      <div id="host-dashboard-box" class="hidden space-y-4 min-w-0">
         <!-- 防劇透宣告 -->
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-800 flex items-start gap-2">
-          <span class="text-base">🛡️</span>
-          <div>
+          <span class="text-base shrink-0">🛡️</span>
+          <div class="min-w-0">
             <strong class="block text-emerald-900 mb-0.5">完全防劇透模式</strong>
             此處僅顯示報名總人數與姓名，絕不顯示任何人的注音、禮物內容或配對結果，主持人也能一起安心玩！
           </div>
         </div>
 
         <!-- 複製活動連結 -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-100 flex items-center justify-between gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-100 flex items-center justify-between gap-3 min-w-0">
           <div class="min-w-0">
             <div class="text-xs font-bold text-stone-800">邀請朋友來報名</div>
             <div class="text-[11px] text-stone-400 truncate">一鍵複製網址貼到 LINE 群組</div>
           </div>
-          <button id="copy-link-btn"
-            class="shrink-0 px-4 py-2 rounded-xl bg-orange-100 hover:bg-orange-200 text-[#D94230] text-xs font-bold transition">
+          <button type="button" id="copy-link-btn"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-orange-100 hover:bg-orange-200 text-[#D94230] text-xs font-bold transition">
             📋 複製活動連結
           </button>
         </div>
 
         <!-- 核心抽獎控制區 -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100 space-y-3">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100 space-y-3 min-w-0">
           <h4 class="text-sm font-extrabold text-stone-800">🎯 抽獎配對控制</h4>
 
-          <button id="btn-assign-gifts"
+          <button type="button" id="btn-assign-gifts"
             class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#E85D4A] to-[#F59E0B] hover:opacity-95 text-white font-black shadow-md shadow-orange-200 transition">
             🎲 一鍵開始分配
           </button>
 
           <div id="host-assigned-actions" class="hidden space-y-2.5">
-            <button id="btn-reassign-gifts"
+            <button type="button" id="btn-reassign-gifts"
               class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-xs transition">
               🔄 重新隨機分配（保留名單）
             </button>
-            <button id="btn-unlock-event"
+            <button type="button" id="btn-unlock-event"
               class="w-full py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
-              🔓 重置／重新開放報名（保留名單）
+              🔄 重新開放報名 / 重置開獎
             </button>
           </div>
 
           <hr class="border-stone-100 my-2" />
 
-          <button id="btn-reset-all"
+          <button type="button" id="btn-reset-all"
             class="w-full py-2.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 font-bold text-xs transition">
             🗑️ 清空全員資料（開新局用）
           </button>
         </div>
 
         <!-- 防劇透報名名單管理 -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100 min-w-0">
           <div class="flex items-center justify-between mb-3">
             <h4 class="text-sm font-extrabold text-stone-800">📋 已報名名單（僅顯示姓名）</h4>
             <span id="host-participant-count" class="text-xs font-bold text-[#D94230] bg-orange-50 px-2.5 py-0.5 rounded-full">0 人</span>
@@ -489,22 +471,22 @@
           <div id="host-participant-list" class="divide-y divide-stone-100"></div>
         </div>
 
-        <!-- 派對尾聲大揭曉（平時完全隱藏，需二次確認才展開） -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-200">
+        <!-- 派對尾聲大揭曉（平時完全折疊隱藏，需二次確認才展開） -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-200 min-w-0">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <h4 class="text-sm font-extrabold text-stone-800">👀 派對尾聲大揭曉</h4>
-            <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">平時隱藏防劇透</span>
+            <h4 class="text-sm font-extrabold text-stone-800">🎊 派對尾聲大揭曉</h4>
+            <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full shrink-0">平時隱藏防劇透</span>
           </div>
           <p class="text-xs text-stone-500 mb-3 leading-relaxed">
-            只有聚會最後需要核對「誰抽到誰」時才點擊展開，避免提前暴雷喔！
+            只有聚會最後需要核對「收禮人 → 抽到誰的禮物」時才點擊展開，避免提前暴雷喔！
           </p>
-          <button id="btn-host-reveal-all"
+          <button type="button" id="btn-host-reveal-all"
             class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs transition">
-            👀 派對尾聲大揭曉（顯示誰送誰）
+            🎊 展開派對尾聲大揭曉清單
           </button>
           <div id="host-reveal-all-box" class="hidden mt-3 pt-3 border-t border-amber-100 space-y-2">
             <div id="host-reveal-all-list" class="space-y-2 text-xs"></div>
-            <button id="btn-host-hide-reveal"
+            <button type="button" id="btn-host-hide-reveal"
               class="w-full mt-2 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs transition">
               🙈 重新隱藏大揭曉清單
             </button>
@@ -512,11 +494,11 @@
         </div>
 
         <!-- 修改主持人密碼 -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-orange-100 min-w-0">
           <h4 class="text-sm font-extrabold text-stone-800 mb-3">🔑 修改主持人密碼</h4>
           <form id="change-host-pin-form" class="flex gap-2">
             <input type="password" id="input-new-host-pin" minlength="4" maxlength="20" placeholder="輸入新密碼（至少 4 碼）"
-              class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-[#E85D4A] outline-none text-xs" />
+              class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-[#E85D4A] outline-none text-xs" />
             <button type="submit" id="btn-save-host-pin"
               class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold transition shrink-0">
               更新密碼
@@ -524,7 +506,7 @@
           </form>
         </div>
 
-        <button id="host-logout-btn" class="w-full py-3 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs transition">
+        <button type="button" id="host-logout-btn" class="w-full py-3 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs transition">
           鎖定並登出主持人後台
         </button>
       </div>
@@ -532,19 +514,19 @@
 
   </div>
 
-  <!-- Firebase v11 Modular SDK & 應用程式主邏輯 -->
+  <!-- Firebase v11.0.2 Modular SDK & 應用程式主邏輯 -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import {
       getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc,
       onSnapshot, collection, writeBatch, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     // =========================================================================
-    // Firebase 雙環境自動偵測設定（內建你的 giftexchange-5c433 專案）
+    // 1. Firebase 獨立部署預設設定（雙環境自動偵測）
     // =========================================================================
-    const MY_FIREBASE_CONFIG = {
+    const STANDALONE_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCW7hGtIFAsYXcOOeZoXyzPYd6tI-A6ffg",
       authDomain: "giftexchange-5c433.firebaseapp.com",
       projectId: "giftexchange-5c433",
@@ -553,7 +535,7 @@
       appId: "1:144072836975:web:9b0ba0cfbcd76ba8748a9a"
     };
 
-    // 37 個台灣注音符號與 1,000 元內趣味禮物點子對照表
+    // 37 個台灣注音符號與 1,000 元內實用禮物點子對照表
     const BOPOMOFO_IDEAS = {
       "ㄅ": "保溫杯、抱枕、行動電源（充電ㄅㄠˇ）、護唇膏（ㄅㄠˇ濕）",
       "ㄆ": "泡泡浴球、平底鍋、拼圖、披肩毯",
@@ -595,21 +577,22 @@
     };
     const ALL_BOPOMOFO = Object.keys(BOPOMOFO_IDEAS);
 
-    // 應用程式狀態
+    // 應用程式全域狀態
     let db = null;
     let auth = null;
-    let eventDocRef = null;
+    let configDocRef = null;
     let participantsColRef = null;
 
-    let eventData = { status: "open", hostPinHash: null, budget: 1000 };
+    let eventConfig = { status: "open", hostPinHash: null, budget: 1000 };
     let participants = [];
     let selectedBpmf = "";
     let loggedInParticipantId = null;
     let isHostAuthenticated = false;
+    let isConnected = false;
 
-    // -------------------------------------------------------------------------
-    // 工具函式：錯誤提示條、Toast、自訂確認 Modal、XSS 跳脫、SHA-256、撒花特效
-    // -------------------------------------------------------------------------
+    // =========================================================================
+    // 2. 完整工具函式區（全部明確定義於頂部，絕不遺漏）
+    // =========================================================================
     function showDbErrorBanner(title, desc = "") {
       const banner = document.getElementById("db-error-banner");
       const titleEl = document.getElementById("db-error-title");
@@ -700,44 +683,53 @@
     function triggerConfetti() {
       if (typeof confetti !== "function") return;
       confetti({
-        particleCount: 90,
-        spread: 70,
+        particleCount: 95,
+        spread: 72,
         origin: { y: 0.6 },
         colors: ["#E85D4A", "#F59E0B", "#10B981", "#FBBF24", "#FB7185"]
       });
     }
 
-    // 純 JS SHA-256 降級實作（相容非 HTTPS 或舊瀏覽器環境）
+    // 純 JS SHA-256 降級實作（確保非 HTTPS 或舊瀏覽器環境也能正確雜湊）
     function sha256Fallback(ascii) {
       const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
       const maxWord = Math.pow(2, 32);
       const words = [];
       const asciiBitLength = ascii.length * 8;
       let hash = [];
-      let k = [];
+      const k = [];
       let primeCounter = 0;
       const isComposite = {};
+
       for (let candidate = 2; primeCounter < 64; candidate++) {
         if (!isComposite[candidate]) {
-          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          for (let i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
           hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
           k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
         }
       }
+
       ascii += "\x80";
-      while ((ascii.length % 64) - 56) ascii += "\x00";
+      while ((ascii.length % 64) - 56) {
+        ascii += "\x00";
+      }
       for (let i = 0; i < ascii.length; i++) {
         const j = ascii.charCodeAt(i);
         words[i >> 2] |= j << (((3 - i) % 4) * 8);
       }
       words[words.length] = (asciiBitLength / maxWord) | 0;
       words[words.length] = asciiBitLength;
+
       for (let j = 0; j < words.length; ) {
         const w = words.slice(j, (j += 16));
         const oldHash = hash.slice(0);
         for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2];
-          const a = hash[0], e = hash[4];
+          const w15 = w[i - 15];
+          const w2 = w[i - 2];
+          const a = hash[0];
+          const e = hash[4];
           const temp1 =
             hash[7] +
             (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
@@ -758,8 +750,11 @@
           hash[4] = (hash[4] + temp1) | 0;
           hash.pop();
         }
-        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        for (let i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
       }
+
       let result = "";
       for (let i = 0; i < 8; i++) {
         for (let j = 3; j + 1; j--) {
@@ -770,8 +765,8 @@
       return result;
     }
 
-    async function hashPin(pin) {
-      const salted = `bpmf-gift-2026::${pin}`;
+    async function sha256Hex(rawText) {
+      const salted = `bpmf-gift-2026::${rawText}`;
       try {
         if (window.crypto && window.crypto.subtle) {
           const data = new TextEncoder().encode(salted);
@@ -780,21 +775,125 @@
             .map((b) => b.toString(16).padStart(2, "0"))
             .join("");
         }
-      } catch (_) {}
+      } catch (_) {
+        // 自動降級使用純 JS SHA-256
+      }
       return sha256Fallback(salted);
     }
 
-    // -------------------------------------------------------------------------
-    // Firebase 初始化與即時監聽（支援預覽環境與獨立部署雙模式）
-// ... existing code ... -->
-      // 頂部狀態標籤
+    function updateStatusBadge(mode) {
       const badge = document.getElementById("event-status-badge");
-      if (isAssigned) {
+      if (!badge) return;
+      if (mode === "error") {
+        badge.textContent = "🔴 連線異常";
+        badge.className = "inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-extrabold shadow-xs shrink-0";
+      } else if (mode === "assigned") {
         badge.textContent = "🎉 已開獎";
-        badge.className = "inline-flex items-center gap-1.5 bg-amber-300 text-stone-900 px-3 py-1 rounded-full text-xs font-extrabold shadow-xs";
-      } else {
+        badge.className = "inline-flex items-center gap-1.5 bg-amber-300 text-stone-900 px-3 py-1 rounded-full text-xs font-extrabold shadow-xs shrink-0";
+      } else if (mode === "open") {
         badge.textContent = "🟢 已連線・報名中";
-        badge.className = "inline-flex items-center gap-1.5 bg-white text-[#D94230] px-3 py-1 rounded-full text-xs font-extrabold shadow-xs";
+        badge.className = "inline-flex items-center gap-1.5 bg-white text-[#D94230] px-3 py-1 rounded-full text-xs font-extrabold shadow-xs shrink-0";
+      } else {
+        badge.textContent = "⏳ 連線中...";
+        badge.className = "inline-flex items-center gap-1.5 bg-white text-[#D94230] px-3 py-1 rounded-full text-xs font-extrabold shadow-xs shrink-0";
+      }
+    }
+
+    // =========================================================================
+    // 3. Firebase 雙環境初始化與即時監聽
+    // =========================================================================
+    async function initFirebase() {
+      try {
+        let firebaseConfig = STANDALONE_FIREBASE_CONFIG;
+        let appId = "giftexchange-5c433";
+
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          firebaseConfig = typeof __firebase_config === "string"
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+          appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "giftexchange-5c433";
+        }
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // 嘗試認證：優先使用 Custom Token，否則嘗試匿名登入；若匿名登入失敗仍繼續監聽 Firestore（相容免登入規則）
+        try {
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+        } catch (authErr) {
+          console.warn("Firebase 認證未啟用或失敗，將嘗試直接連線 Firestore:", authErr);
+        }
+
+        // 統一資料路徑：artifacts/${appId}/public/data/participants 與 artifacts/${appId}/public/data/meta/config
+        participantsColRef = collection(db, "artifacts", appId, "public", "data", "participants");
+        configDocRef = doc(db, "artifacts", appId, "public", "data", "meta", "config");
+
+        // 監聽活動設定文件
+        onSnapshot(
+          configDocRef,
+          (snap) => {
+            isConnected = true;
+            hideDbErrorBanner();
+            if (snap.exists()) {
+              eventConfig = { status: "open", hostPinHash: null, budget: 1000, ...snap.data() };
+            } else {
+              eventConfig = { status: "open", hostPinHash: null, budget: 1000 };
+            }
+            renderAll();
+          },
+          (err) => {
+            console.error("Firestore config 監聽失敗:", err);
+            updateStatusBadge("error");
+            showDbErrorBanner(
+              `無法讀取活動設定 (${err.code || "unknown"})`,
+              `錯誤細節：${err.message}。請確認 Firestore 資料庫已建立且規則允許讀寫。`
+            );
+          }
+        );
+
+        // 監聽參加者名單
+        onSnapshot(
+          participantsColRef,
+          (snapshot) => {
+            isConnected = true;
+            hideDbErrorBanner();
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            // 依建立時間排序（避免複合查詢索引問題，改在記憶體排序）
+            list.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+            participants = list;
+            renderAll();
+          },
+          (err) => {
+            console.error("Firestore participants 監聽失敗:", err);
+            updateStatusBadge("error");
+            showDbErrorBanner(
+              `無法讀取參加者名單 (${err.code || "unknown"})`,
+              `錯誤細節：${err.message}。請檢查 Firebase Console 的 Firestore Rules 是否已發布。`
+            );
+          }
+        );
+      } catch (err) {
+        console.error("Firebase 初始化失敗:", err);
+        updateStatusBadge("error");
+        showDbErrorBanner("Firebase 初始化失敗", err.message || String(err));
+      }
+    }
+
+    // =========================================================================
+    // 4. 畫面渲染邏輯
+    // =========================================================================
+    function renderAll() {
+      const isAssigned = eventConfig.status === "assigned";
+      if (isConnected) {
+        updateStatusBadge(isAssigned ? "assigned" : "open");
       }
 
       // 分頁一：報名鎖定與公開名單（嚴格只顯示人數與名字）
@@ -808,16 +907,19 @@
         publicListEl.innerHTML = '<span class="text-xs text-stone-400">目前還沒有人報名，快來搶頭香吧！</span>';
       } else {
         publicListEl.innerHTML = participants
-          .map(p => `<span class="px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-stone-700 text-xs font-bold">${escapeHtml(p.name)}</span>`)
+          .map((p) => `<span class="px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-stone-700 text-xs font-bold">${escapeHtml(p.name)}</span>`)
           .join("");
       }
 
       // 更新開獎頁名字下拉選單
       const resultSelect = document.getElementById("select-result-name");
       const prevVal = resultSelect.value;
-      resultSelect.innerHTML = '<option value="">-- 請選擇你的名字 --</option>' +
-        participants.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
-      if (participants.some(p => p.id === prevVal)) resultSelect.value = prevVal;
+      resultSelect.innerHTML =
+        '<option value="">-- 請選擇你的名字 --</option>' +
+        participants.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+      if (participants.some((p) => p.id === prevVal)) {
+        resultSelect.value = prevVal;
+      }
 
       // 分頁二：開獎狀態控制
       if (!isAssigned) {
@@ -844,7 +946,7 @@
     function renderGiftCardHtml(person, isDrawn = false) {
       const bpmfText = Array.isArray(person.bopomofo) ? person.bopomofo.join("") : (person.bopomofo || "");
 
-      // 卡片 A：抽到的神祕禮物（嚴格匿名，絕對不顯示送禮人姓名！）
+      // 卡片 A：抽到的神祕禮物（嚴格匿名，絕對不顯示送禮人姓名）
       if (isDrawn) {
         const bpmfHtml = bpmfText
           ? `<span class="bopomofo-stamp-xl">${escapeHtml(bpmfText)}</span>`
@@ -854,55 +956,52 @@
           <div class="text-center py-2">
             <div class="mb-4 flex justify-center">${bpmfHtml}</div>
             <div class="bg-white rounded-2xl p-4 border-2 border-orange-200/80 shadow-2xs mb-4">
-              <div class="text-[11px] font-bold text-orange-500 mb-1 tracking-wide">神祕禮物名稱 / 內容</div>
-              <p class="text-lg sm:text-xl text-stone-900 font-black whitespace-pre-wrap leading-relaxed">${escapeHtml(person.giftContent)}</p>
+              <div class="text-[11px] font-bold text-orange-500 mb-1 tracking-wide">抽到的禮物名稱 / 內容</div>
+              <p class="text-lg sm:text-xl text-stone-900 font-black whitespace-pre-wrap leading-relaxed break-words">${escapeHtml(person.giftContent)}</p>
             </div>
             <div class="inline-flex items-center gap-1.5 bg-amber-100/80 text-amber-900 text-xs font-bold px-3.5 py-2 rounded-xl">
-              <span>🤫</span>
-              <span>送禮人保密・聚會現場唸出注音與禮物來相認吧！</span>
+              <span>送禮人保密 🤫 聚會現場唸出注音與禮物來相認吧！</span>
             </div>
           </div>
         `;
       }
 
-      // 卡片 B：我準備的禮物（顯示自己的名字、注音與禮物名稱）
+      // 卡片 B：我準備的禮物確認卡
       const bpmfHtml = bpmfText
         ? `<span class="bopomofo-stamp bopomofo-stamp-gold">${escapeHtml(bpmfText)}</span>`
         : '<span class="text-xs text-stone-400 bg-stone-100 px-2.5 py-1 rounded-lg">無注音</span>';
 
       return `
         <div class="flex items-start justify-between gap-3 mb-3">
-          <div>
+          <div class="min-w-0">
             <div class="text-xs text-stone-500 mb-0.5">參加者</div>
-            <div class="text-xl font-black text-stone-800">${escapeHtml(person.name)}</div>
+            <div class="text-xl font-black text-stone-800 truncate">${escapeHtml(person.name)}</div>
           </div>
-          <div>${bpmfHtml}</div>
+          <div class="shrink-0">${bpmfHtml}</div>
         </div>
         <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70">
-          <div class="text-[11px] font-bold text-stone-400 mb-1">禮物名稱 / 內容</div>
-          <p class="text-sm text-stone-800 font-medium whitespace-pre-wrap leading-relaxed">${escapeHtml(person.giftContent)}</p>
+          <div class="text-[11px] font-bold text-stone-400 mb-1">我填寫的禮物名稱 / 內容</div>
+          <p class="text-sm text-stone-800 font-medium whitespace-pre-wrap leading-relaxed break-words">${escapeHtml(person.giftContent)}</p>
         </div>
       `;
     }
 
     function renderLoggedInResult() {
-      const me = participants.find(p => p.id === loggedInParticipantId);
+      const me = participants.find((p) => p.id === loggedInParticipantId);
       if (!me) {
         logoutResult();
         return;
       }
+      const targetId = me.drawnParticipantId || me.assignedToId;
+      const target = participants.find((p) => p.id === targetId);
+
       document.getElementById("result-login-box").classList.add("hidden");
       document.getElementById("result-display-box").classList.remove("hidden");
-      document.getElementById("unopened-user-name").textContent = me.name;
 
-      const revealedEl = document.getElementById("result-revealed-state");
-      if (!revealedEl.classList.contains("hidden")) {
-        const target = participants.find(p => p.id === me.assignedToId);
-        document.getElementById("card-my-content").innerHTML = renderGiftCardHtml(me, false);
-        document.getElementById("card-drawn-content").innerHTML = target
-          ? renderGiftCardHtml(target, true)
-          : '<p class="text-sm text-red-500">找不到配對對象，請聯絡主持人重新分配。</p>';
-      }
+      document.getElementById("card-drawn-content").innerHTML = target
+        ? renderGiftCardHtml(target, true)
+        : '<p class="text-sm text-red-500 text-center py-4">找不到配對對象，請聯絡主持人重新分配。</p>';
+      document.getElementById("card-my-content").innerHTML = renderGiftCardHtml(me, false);
     }
 
     function renderHostDashboard(isAssigned) {
@@ -914,20 +1013,24 @@
       if (participants.length === 0) {
         hostListEl.innerHTML = '<div class="py-6 text-center text-xs text-stone-400">目前尚無報名人員</div>';
       } else {
-        hostListEl.innerHTML = participants.map((p, idx) => `
+        hostListEl.innerHTML = participants
+          .map(
+            (p, idx) => `
           <div class="py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-full bg-orange-100 text-[#D94230] text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-              <span class="text-sm font-bold text-stone-800">${escapeHtml(p.name)}</span>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-orange-100 text-[#D94230] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="text-sm font-bold text-stone-800 truncate">${escapeHtml(p.name)}</span>
             </div>
-            <button data-delete-id="${p.id}" data-delete-name="${escapeHtml(p.name)}"
-              class="delete-participant-btn px-2.5 py-1 rounded-lg text-xs font-bold text-red-500 hover:bg-red-50 transition">
+            <button type="button" data-delete-id="${escapeHtml(p.id)}" data-delete-name="${escapeHtml(p.name)}"
+              class="delete-participant-btn px-2.5 py-1 rounded-lg text-xs font-bold text-red-500 hover:bg-red-50 transition shrink-0">
               刪除
             </button>
           </div>
-        `).join("");
+        `
+          )
+          .join("");
 
-        hostListEl.querySelectorAll(".delete-participant-btn").forEach(btn => {
+        hostListEl.querySelectorAll(".delete-participant-btn").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const id = btn.dataset.deleteId;
             const name = btn.dataset.deleteName;
@@ -948,24 +1051,26 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 注音選單與 1,000 元內靈感
-    // -------------------------------------------------------------------------
+    // =========================================================================
+    // 5. 注音選單與 1,000 元禮物靈感
+    // =========================================================================
     function initBopomofoKeyboard() {
       const grid = document.getElementById("bpmf-grid");
-      grid.innerHTML = ALL_BOPOMOFO.map(ch => `
+      grid.innerHTML = ALL_BOPOMOFO.map(
+        (ch) => `
         <button type="button" data-bpmf="${ch}"
           class="bpmf-key py-2 rounded-xl bg-white border border-orange-200 text-stone-800 font-bold text-sm hover:border-[#E85D4A]">
           ${ch}
         </button>
-      `).join("");
+      `
+      ).join("");
 
-      grid.querySelectorAll(".bpmf-key").forEach(btn => {
+      grid.querySelectorAll(".bpmf-key").forEach((btn) => {
         btn.addEventListener("click", () => selectBopomofo(btn.dataset.bpmf, false));
       });
     }
 
-    function selectBopomofo(ch, showIdea = true) {
+    function selectBopomofo(ch, showIdea = false) {
       selectedBpmf = ch;
       const preview = document.getElementById("selected-bpmf-preview");
       const ideaBox = document.getElementById("bpmf-idea-box");
@@ -982,14 +1087,14 @@
         }
       }
 
-      document.querySelectorAll(".bpmf-key").forEach(btn => {
+      document.querySelectorAll(".bpmf-key").forEach((btn) => {
         btn.classList.toggle("selected", btn.dataset.bpmf === selectedBpmf);
       });
     }
 
-    // -------------------------------------------------------------------------
-    // 嚴格錯排演算法（單一循環鏈，100% 保證不會抽到自己）
-    // -------------------------------------------------------------------------
+    // =========================================================================
+    // 6. 嚴格錯排演算法（Derangement，100% 保證不會抽到自己）
+    // =========================================================================
     function generateDerangementMap(ids) {
       const shuffled = [...ids];
       for (let i = shuffled.length - 1; i > 0; i--) {
@@ -1009,23 +1114,18 @@
       }
       setButtonLoading(triggerBtn, true, "正在隨機分配...");
       try {
-        const ids = participants.map(p => p.id);
+        const ids = participants.map((p) => p.id);
         const derangementMap = generateDerangementMap(ids);
-        const byId = Object.fromEntries(participants.map(p => [p.id, p]));
 
         const batch = writeBatch(db);
         ids.forEach((id) => {
-          const targetId = derangementMap[id];
-          const target = byId[targetId];
           batch.update(doc(participantsColRef, id), {
-            assignedToId: targetId,
-            assignedBopomofo: target?.bopomofo || "",
-            assignedGiftContent: target?.giftContent || "",
+            drawnParticipantId: derangementMap[id],
             updatedAt: serverTimestamp()
           });
         });
         batch.set(
-          eventDocRef,
+          configDocRef,
           { status: "assigned", assignedAt: serverTimestamp(), budget: 1000 },
           { merge: true }
         );
@@ -1041,14 +1141,15 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 分頁切換與事件綁定
-    // -------------------------------------------------------------------------
+    // =========================================================================
+    // 7. 分頁切換與事件綁定
+    // =========================================================================
     function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
 
-      document.querySelectorAll(".tab-btn").forEach(btn => {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
           ? "tab-btn min-w-0 py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 bg-white text-[#E85D4A] shadow-xs"
@@ -1059,16 +1160,15 @@
     function logoutResult() {
       loggedInParticipantId = null;
       document.getElementById("result-display-box").classList.add("hidden");
-      document.getElementById("result-revealed-state").classList.add("hidden");
-      document.getElementById("result-unopened-state").classList.remove("hidden");
-      if (eventData.status === "assigned") {
+      if (eventConfig.status === "assigned") {
         document.getElementById("result-login-box").classList.remove("hidden");
       }
       document.getElementById("input-result-pin").value = "";
     }
 
     function bindEvents() {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
+      // 分頁導覽
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
       document.getElementById("go-to-result-btn").addEventListener("click", () => switchTab("result"));
@@ -1092,17 +1192,17 @@
         e.target.textContent = isHidden ? "展開 37 個注音 ▼" : "收合面板 ▲";
       });
 
-      // 隨機抽一個注音靈感
+      // 給我 1,000 元禮物靈感（若已選注音則顯示該注音靈感；否則隨機抽一個）
       document.getElementById("random-bpmf-btn").addEventListener("click", () => {
-        const pick = ALL_BOPOMOFO[Math.floor(Math.random() * ALL_BOPOMOFO.length)];
+        const pick = selectedBpmf || ALL_BOPOMOFO[Math.floor(Math.random() * ALL_BOPOMOFO.length)];
         selectBopomofo(pick, true);
-        showToast(`🎲 抽到注音「${pick}」！下方已附上 1,000 元點子參考`, "info");
+        showToast(`💡 已顯示注音「${pick}」的 1,000 元禮物靈感！`, "info");
       });
 
       // 送出報名 / 修改資料
       document.getElementById("participant-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (eventData.status === "assigned") {
+        if (eventConfig.status === "assigned") {
           return showToast("活動已完成分配並鎖定，無法再修改", "error");
         }
 
@@ -1112,18 +1212,17 @@
 
         if (!name) return showToast("請填寫你的姓名或暱稱！", "error");
         if (!/^\d{4}$/.test(pin)) return showToast("密碼必須是 4 位純數字喔！", "error");
-        if (!selectedBpmf) return showToast("請先選擇一個注音符號（或點隨機靈感）！", "error");
-        if (!giftContent) return showToast("請填寫你準備的禮物內容！", "error");
+        if (!selectedBpmf) return showToast("請先點選一個注音符號！", "error");
+        if (!giftContent) return showToast("請填寫你準備的禮物名稱／內容！", "error");
 
         const submitBtn = document.getElementById("submit-participant-btn");
         setButtonLoading(submitBtn, true, "正在儲存資料...");
 
         try {
-          const pinHash = await hashPin(pin);
-          const existing = participants.find(p => p.name.toLowerCase() === name.toLowerCase());
+          const pinHash = await sha256Hex(pin);
+          const existing = participants.find((p) => p.name.toLowerCase() === name.toLowerCase());
 
           if (existing) {
-            // 同名更新：驗證 4 位數密碼
             if (existing.pinHash !== pinHash) {
               showToast("這個名字已有人報名，若要修改請輸入原本設定的 4 位數密碼！", "error");
               return;
@@ -1135,13 +1234,12 @@
             });
             showToast(`✅ 已成功更新「${name}」的禮物資料！`, "success");
           } else {
-            // 新報名
             await addDoc(participantsColRef, {
               name,
               pinHash,
               bopomofo: selectedBpmf,
               giftContent,
-              assignedToId: null,
+              drawnParticipantId: null,
               createdAtMs: Date.now(),
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp()
@@ -1160,7 +1258,7 @@
         }
       });
 
-      // 查看結果：登入驗證
+      // 查看結果：登入驗證並直接撒花解鎖
       document.getElementById("result-login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const targetId = document.getElementById("select-result-name").value;
@@ -1172,34 +1270,18 @@
         const btn = document.getElementById("result-login-btn");
         setButtonLoading(btn, true, "驗證中...");
         try {
-          const person = participants.find(p => p.id === targetId);
-          const pinHash = await hashPin(pin);
+          const person = participants.find((p) => p.id === targetId);
+          const pinHash = await sha256Hex(pin);
           if (!person || person.pinHash !== pinHash) {
             return showToast("密碼不正確，請再試一次！", "error");
           }
 
           loggedInParticipantId = person.id;
-          document.getElementById("result-unopened-state").classList.remove("hidden");
-          document.getElementById("result-revealed-state").classList.add("hidden");
           renderLoggedInResult();
+          triggerConfetti();
         } finally {
           setButtonLoading(btn, false);
         }
-      });
-
-      // 點擊拆開交換禮物
-      document.getElementById("reveal-gift-btn").addEventListener("click", () => {
-        const me = participants.find(p => p.id === loggedInParticipantId);
-        if (!me || !me.assignedToId) return;
-        const target = participants.find(p => p.id === me.assignedToId);
-
-        document.getElementById("result-unopened-state").classList.add("hidden");
-        document.getElementById("result-revealed-state").classList.remove("hidden");
-        document.getElementById("card-my-content").innerHTML = renderGiftCardHtml(me, false);
-        document.getElementById("card-drawn-content").innerHTML = target
-          ? renderGiftCardHtml(target, true)
-          : '<p class="text-sm text-red-500">找不到配對對象，請聯絡主持人重新分配。</p>';
-        triggerConfetti();
       });
 
       // 隱藏結果 / 登出
@@ -1217,8 +1299,8 @@
         const btn = document.getElementById("host-auth-submit-btn");
         setButtonLoading(btn, true, "驗證中...");
         try {
-          const inputHash = await hashPin(pin);
-          const expectedHash = eventData.hostPinHash || (await hashPin("8888"));
+          const inputHash = await sha256Hex(pin);
+          const expectedHash = eventConfig.hostPinHash || (await sha256Hex("8888"));
 
           if (inputHash !== expectedHash) {
             return showToast("主持人密碼錯誤！（預設密碼為 8888）", "error");
@@ -1228,7 +1310,7 @@
           document.getElementById("input-host-pin").value = "";
           document.getElementById("host-auth-box").classList.add("hidden");
           document.getElementById("host-dashboard-box").classList.remove("hidden");
-          renderHostDashboard(eventData.status === "assigned");
+          renderHostDashboard(eventConfig.status === "assigned");
           showToast("👑 歡迎進入主持人後台", "success");
         } finally {
           setButtonLoading(btn, false);
@@ -1257,7 +1339,7 @@
         }
         const ok = await showConfirmModal(
           "確定鎖定名單並開始分配？",
-          `目前共有 ${participants.length} 位參加者。系統將使用錯排演算法，100% 保證沒有人抽到自己！`
+          `目前共有 ${participants.length} 位參加者。系統將使用嚴格錯排演算法，100% 保證沒有人抽到自己！`
         );
         if (ok) await executeAssignment(e.currentTarget);
       });
@@ -1271,10 +1353,10 @@
         if (ok) await executeAssignment(e.currentTarget);
       });
 
-      // 重置／重新開放報名（保留名單）
+      // 重新開放報名 / 重置開獎
       document.getElementById("btn-unlock-event").addEventListener("click", async (e) => {
         const ok = await showConfirmModal(
-          "確定重置並重新開放報名？",
+          "確定重新開放報名並重置開獎？",
           "這會清除目前的配對結果並重新開放大家填寫與修改，但會完整保留已報名名單。"
         );
         if (!ok) return;
@@ -1282,12 +1364,13 @@
         setButtonLoading(btn, true, "正在重置...");
         try {
           const batch = writeBatch(db);
-          participants.forEach(p => {
-            batch.update(doc(participantsColRef, p.id), { assignedToId: null });
+          participants.forEach((p) => {
+            batch.update(doc(participantsColRef, p.id), { drawnParticipantId: null });
           });
-          batch.set(eventDocRef, { status: "open", assignedAt: null }, { merge: true });
+          batch.set(configDocRef, { status: "open", assignedAt: null }, { merge: true });
           await batch.commit();
-          showToast("🔓 已重置並重新開放報名！", "success");
+          document.getElementById("host-reveal-all-box").classList.add("hidden");
+          showToast("🔄 已重置開獎並重新開放報名！", "success");
         } catch (err) {
           console.error(err);
           showToast("重置失敗，請稍後再試", "error");
@@ -1307,11 +1390,12 @@
         setButtonLoading(btn, true, "正在清空...");
         try {
           const batch = writeBatch(db);
-          participants.forEach(p => {
+          participants.forEach((p) => {
             batch.delete(doc(participantsColRef, p.id));
           });
-          batch.set(eventDocRef, { status: "open", assignedAt: null }, { merge: true });
+          batch.set(configDocRef, { status: "open", assignedAt: null }, { merge: true });
           await batch.commit();
+          document.getElementById("host-reveal-all-box").classList.add("hidden");
           showToast("🗑️ 已清空全員資料，可以開始新一局！", "success");
         } catch (err) {
           console.error(err);
@@ -1319,6 +1403,43 @@
         } finally {
           setButtonLoading(btn, false);
         }
+      });
+
+      // 派對尾聲大揭曉（需二次確認才展開）
+      document.getElementById("btn-host-reveal-all").addEventListener("click", async () => {
+        if (eventConfig.status !== "assigned") {
+          return showToast("尚未完成分配，還沒有配對紀錄喔！", "info");
+        }
+        const ok = await showConfirmModal(
+          "🎊 確定展開「派對尾聲大揭曉」？",
+          "展開後會顯示每位收禮人抽到誰的禮物（含送禮人、注音與禮物內容），請確認已是派對尾聲再按下確定！"
+        );
+        if (!ok) return;
+
+        const byId = Object.fromEntries(participants.map((p) => [p.id, p]));
+        const listEl = document.getElementById("host-reveal-all-list");
+        listEl.innerHTML = participants
+          .map((p) => {
+            const target = byId[p.drawnParticipantId || p.assignedToId];
+            const targetName = target ? escapeHtml(target.name) : "未知";
+            const targetBpmf = target && target.bopomofo ? escapeHtml(target.bopomofo) : "無";
+            const targetGift = target && target.giftContent ? escapeHtml(target.giftContent) : "";
+            return `
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70">
+              <div class="font-bold text-stone-800 mb-1">
+                ${escapeHtml(p.name)} <span class="text-[#E85D4A]">→ 抽到</span> ${targetName} 的禮物
+                <span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-white border border-orange-300 text-[#D94230] font-black">${targetBpmf}</span>
+              </div>
+              <div class="text-stone-600 break-words">${targetGift}</div>
+            </div>
+          `;
+          })
+          .join("");
+        document.getElementById("host-reveal-all-box").classList.remove("hidden");
+      });
+
+      document.getElementById("btn-host-hide-reveal").addEventListener("click", () => {
+        document.getElementById("host-reveal-all-box").classList.add("hidden");
       });
 
       // 修改主持人密碼
@@ -1329,8 +1450,8 @@
         const btn = document.getElementById("btn-save-host-pin");
         setButtonLoading(btn, true, "儲存中...");
         try {
-          const newHash = await hashPin(newPin);
-          await setDoc(eventDocRef, { hostPinHash: newHash }, { merge: true });
+          const newHash = await sha256Hex(newPin);
+          await setDoc(configDocRef, { hostPinHash: newHash }, { merge: true });
           document.getElementById("input-new-host-pin").value = "";
           showToast("🔑 主持人密碼已更新！", "success");
         } catch (err) {
@@ -1349,43 +1470,9 @@
         document.getElementById("host-auth-box").classList.remove("hidden");
         showToast("已鎖定主持人後台", "info");
       });
-
-      // 派對尾聲大揭曉（需二次確認，平時完全隱藏）
-      document.getElementById("btn-host-reveal-all").addEventListener("click", async () => {
-        if (eventData.status !== "assigned") {
-          return showToast("尚未完成分配，還沒有配對紀錄喔！", "info");
-        }
-        const ok = await showConfirmModal(
-          "👀 確定展開「派對尾聲大揭曉」？",
-          "展開後會顯示每個人抽到誰的禮物與完整內容，請確認已經是派對尾聲、不怕劇透再按下確定！"
-        );
-        if (!ok) return;
-
-        const byId = Object.fromEntries(participants.map(p => [p.id, p]));
-        const listEl = document.getElementById("host-reveal-all-list");
-        listEl.innerHTML = participants.map(p => {
-          const target = byId[p.assignedToId];
-          const targetName = target ? escapeHtml(target.name) : "未知";
-          const targetBpmf = target?.bopomofo ? escapeHtml(target.bopomofo) : "無";
-          const targetGift = target?.giftContent ? escapeHtml(target.giftContent) : "";
-          return `
-            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70">
-              <div class="font-bold text-stone-800 mb-1">
-                ${escapeHtml(p.name)} <span class="text-[#E85D4A]">抽到 →</span> ${targetName}
-                <span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-white border border-orange-300 text-[#D94230] font-black">${targetBpmf}</span>
-              </div>
-              <div class="text-stone-600">${targetGift}</div>
-            </div>
-          `;
-        }).join("");
-        document.getElementById("host-reveal-all-box").classList.remove("hidden");
-      });
-
-      document.getElementById("btn-host-hide-reveal").addEventListener("click", () => {
-        document.getElementById("host-reveal-all-box").classList.add("hidden");
-      });
     }
 
+    // 啟動應用程式
     window.addEventListener("DOMContentLoaded", () => {
       initBopomofoKeyboard();
       bindEvents();
